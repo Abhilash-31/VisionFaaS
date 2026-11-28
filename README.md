@@ -6,9 +6,6 @@ nobody uses a function, it scales down to **zero pods**, so it uses no resources
 request then waits for a pod to start (a **cold start**). The project measures cold starts and
 compares **keep-alive policies**, which decide how long a pod stays alive after its last request.
 
-Course project for COSC-6352 Advanced Operating Systems, TAMU-CC, Fall 2026
-(Sikharam Prudhvi Prasad and Abhilash Sathraboina).
-
 Everything runs on your own computer, inside a small Kubernetes cluster in Docker. No cloud
 account is needed (AWS is optional, see section 9).
 
