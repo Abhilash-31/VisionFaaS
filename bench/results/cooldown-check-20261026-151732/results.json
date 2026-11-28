@@ -1,0 +1,50 @@
+{
+  "pollingInterval": 5,
+  "results": [
+    {
+      "test": "static",
+      "cooldown": 20,
+      "observed_s": 19.567534923553467,
+      "patched_after_s": null,
+      "pod": "fn-detect-6747f6b66f-56vn7",
+      "window": [
+        14,
+        28
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "test": "static",
+      "cooldown": 60,
+      "observed_s": 59.338680267333984,
+      "patched_after_s": null,
+      "pod": "fn-detect-6747f6b66f-xwwgp",
+      "window": [
+        54,
+        68
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "test": "live",
+      "from": 120,
+      "to": 20,
+      "observed_s": 20.629510164260864,
+      "patched_after_s": 0.15523195266723633,
+      "pod": "fn-detect-6747f6b66f-k69lg",
+      "window": [
+        14,
+        28
+      ],
+      "verdict": "PASS"
+    }
+  ],
+  "versions": {
+    "kubectl": "{\n  \"clientVersion\": {\n    \"major\": \"1\",\n    \"minor\": \"37\",\n    \"gitVersion\": \"v1.37.1\",\n    \"gitCommit\": \"f78e722310e50bcaca9276be22276d9e91d91308\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2026-09-23T17:06:22Z\",\n    \"goVersion\": \"go1.26.8\",\n    \"compiler\": \"gc\",\n    \"platform\": \"darwin/arm64\"\n  },\n  \"kustomizeVersion\": \"v5.8.1\"\n}",
+    "server": "{\n  \"clientVersion\": {\n    \"major\": \"1\",\n    \"minor\": \"37\",\n    \"gitVersion\": \"v1.37.1\",\n    \"gitCommit\": \"f78e722310e50bcaca9276be22276d9e91d91308\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2026-09-23T17:06:22Z\",\n    \"goVersion\": \"go1.26.8\",\n    \"compiler\": \"gc\",\n    \"platform\": \"darwin/arm64\"\n  },\n  \"kustomizeVersion\": \"v5.8.1\",\n  \"serverVersion\": {\n    \"major\": \"1\",\n    \"minor\": \"37\",\n    \"emulationMajor\": \"1\",\n    \"emulationMinor\": \"37\",\n    \"minCompatibilityMajor\": \"1\",\n    \"minCompatibilityMinor\": \"36\",\n    \"gitVersion\": \"v1.37.0\",\n    \"gitCommit\": \"f54c212e3a2f75d674b717a9b29052b20b60aefc\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2026-08-26T10:44:25Z\",\n    \"goVersion\": \"go1.26.6\",\n    \"compiler\": \"gc\",\n    \"platform\": \"linux/arm64\"\n  }\n}",
+    "kind": "kind v0.33.0 go1.27.0 darwin/arm64",
+    "docker": "29.7.2",
+    "keda": "keda-admission-webhooks=ghcr.io/kedacore/keda-admission-webhooks:2.21.0\nkeda-operator=ghcr.io/kedacore/keda:2.21.0\nkeda-operator-metrics-apiserver=ghcr.io/kedacore/keda-metrics-apiserver:2.21.0",
+    "node": "NAME                       STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION            CONTAINER-RUNTIME\nvisionfaas-control-plane   Ready    control-plane   32m   v1.37.0   172.19.0.2    <none>        Debian GNU/Linux 13 (trixie)   7.0.12-linuxkit (arm64)   containerd://2.3.4"
+  }
+}

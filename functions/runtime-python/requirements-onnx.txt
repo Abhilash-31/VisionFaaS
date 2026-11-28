@@ -1,0 +1,2 @@
+# Extra packages in the python-onnx runtime (object detection functions).
+onnxruntime==1.31.1

@@ -1,0 +1,6 @@
+# Build context for the runtime images is functions/.
+**/__pycache__
+**/*.pyc
+**/tests
+**/.pytest_cache
+detect/Dockerfile*

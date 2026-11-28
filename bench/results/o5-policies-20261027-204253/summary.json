@@ -1,0 +1,52 @@
+{
+  "interval_s": 8,
+  "duration_s": 120,
+  "watch_s": 100,
+  "cooldown_s": 60,
+  "last_request_s": 120.008,
+  "functions": {
+    "pol-a": {
+      "policy": "scale-to-zero",
+      "requests": 16,
+      "failed": 0,
+      "cold_starts": 1,
+      "cooldown_at_last_request": 60,
+      "zero_after_last_s": 62.1,
+      "pod_seconds_after_last": 62,
+      "latency_median_s": 0.043,
+      "latency_max_s": 1.332
+    },
+    "pol-b": {
+      "policy": "warm-pool",
+      "requests": 16,
+      "failed": 0,
+      "cold_starts": 0,
+      "cooldown_at_last_request": 60,
+      "zero_after_last_s": null,
+      "pod_seconds_after_last": 101,
+      "latency_median_s": 0.041,
+      "latency_max_s": 0.074
+    },
+    "pol-c": {
+      "policy": "adaptive",
+      "requests": 16,
+      "failed": 0,
+      "cold_starts": 1,
+      "cooldown_at_last_request": 12,
+      "zero_after_last_s": 14.1,
+      "pod_seconds_after_last": 14,
+      "latency_median_s": 0.04,
+      "latency_max_s": 1.442
+    }
+  },
+  "checks": {
+    "A: one cold start": true,
+    "A: 0 pods about 60 s after the last request": true,
+    "B: no cold start": true,
+    "B: still at least one pod at the end": true,
+    "C: one cold start": true,
+    "C: idle time follows the traffic (~12 s)": true,
+    "C: 0 pods about that long after the last request": true,
+    "every request succeeded": true
+  }
+}

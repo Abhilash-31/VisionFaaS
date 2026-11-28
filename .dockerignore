@@ -1,0 +1,13 @@
+# Keep the build context small for images built from the repository root.
+.git
+.venv
+.venv-test
+.cache
+bench
+docs
+deploy
+functions
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache

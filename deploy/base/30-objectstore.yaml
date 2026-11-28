@@ -1,0 +1,97 @@
+# S3-compatible object storage for local development (swapped for Amazon S3 on AWS).
+#
+# The proposal named MinIO, but MinIO removed its community images from Docker Hub
+# (Sep 2026) and quay.io, so we run RustFS instead: Apache-2.0, actively maintained,
+# MinIO-compatible S3 API, and it supports bucket event webhooks (useful for the
+# upload trigger in O1). The worker only speaks the S3 API, so nothing else changes.
+# Override the image with OBJECTSTORE_IMAGE when running scripts/setup-local.sh.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: objectstore-data
+  namespace: visionfaas
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: objectstore
+  namespace: visionfaas
+  labels: {app.kubernetes.io/name: objectstore, app.kubernetes.io/part-of: visionfaas}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app.kubernetes.io/name: objectstore}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: objectstore, app.kubernetes.io/part-of: visionfaas}
+    spec:
+      initContainers:
+      # RustFS runs as UID 10001; kind's local-path volumes are created root-owned.
+      - name: fix-permissions
+        image: busybox:1.37
+        command: ["sh", "-c", "chown -R 10001:10001 /data"]
+        securityContext: {runAsUser: 0}
+        volumeMounts:
+        - {name: data, mountPath: /data}
+      containers:
+      - name: rustfs
+        image: rustfs/rustfs:latest
+        args: ["/data"]
+        envFrom:
+        - secretRef: {name: objectstore-root}
+        env:
+        - {name: RUSTFS_VOLUMES, value: /data}
+        - {name: RUSTFS_ADDRESS, value: ":9000"}
+        - {name: RUSTFS_CONSOLE_ENABLE, value: "true"}
+        - {name: RUSTFS_CONSOLE_ADDRESS, value: ":9001"}
+        # Upload events -> gateway webhook (target "primary" = ARN arn:rustfs:sqs:us-east-1:primary:webhook).
+        # The API turns events on per bucket for every bucket a function triggers on.
+        - {name: RUSTFS_NOTIFY_ENABLE, value: "true"}
+        - {name: RUSTFS_NOTIFY_WEBHOOK_ENABLE_PRIMARY, value: "on"}
+        - {name: RUSTFS_NOTIFY_WEBHOOK_ENDPOINT_PRIMARY, value: "http://gateway.visionfaas.svc.cluster.local:8080/events/storage"}
+        - {name: RUSTFS_OUTBOUND_ALLOW_ORIGINS, value: "http://gateway.visionfaas.svc.cluster.local:8080"}
+        # Empty queue directory = no queue: RustFS sends each event while handling the upload.
+        # With a queue directory its replay worker sends events in batches every 5 s or 16
+        # events, which made upload-triggered requests 5.06 s instead of 0.06 s end to end
+        # (O1 results). Trade-off: an event that arrives while the gateway is down is lost.
+        # Leaving the variable unset does NOT work (RustFS falls back to /opt/rustfs/events,
+        # which is not writable). scripts/notify-mode.sh queued|direct switches modes.
+        - {name: RUSTFS_NOTIFY_WEBHOOK_QUEUE_DIR_PRIMARY, value: ""}
+        - name: RUSTFS_NOTIFY_WEBHOOK_AUTH_TOKEN_PRIMARY
+          valueFrom:
+            secretKeyRef: {name: platform-webhook, key: WEBHOOK_TOKEN}
+        ports:
+        - {containerPort: 9000, name: s3}
+        - {containerPort: 9001, name: console}
+        readinessProbe:
+          tcpSocket: {port: 9000}
+          periodSeconds: 3
+        resources:
+          requests: {cpu: 100m, memory: 128Mi}
+          limits: {memory: 1Gi}
+        volumeMounts:
+        - {name: data, mountPath: /data}
+        - {name: notify-queue, mountPath: /notify-queue}  # used only in "queued" mode
+      volumes:
+      - name: data
+        persistentVolumeClaim: {claimName: objectstore-data}
+      - name: notify-queue
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: objectstore
+  namespace: visionfaas
+spec:
+  type: NodePort  # in-cluster: objectstore:9000, from the Mac: localhost:19000 (console 19001)
+  selector: {app.kubernetes.io/name: objectstore}
+  ports:
+  - {name: s3, port: 9000, targetPort: 9000, nodePort: 30900}
+  - {name: console, port: 9001, targetPort: 9001, nodePort: 30901}

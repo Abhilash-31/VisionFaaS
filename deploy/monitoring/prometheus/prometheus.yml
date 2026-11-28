@@ -1,0 +1,23 @@
+# Prometheus for VisionFaaS (O4). Scrapes the API (function metrics, cold-start breakdown,
+# queue lengths, pod counts) and the gateway (trigger requests and storage events).
+global:
+  scrape_interval: 5s       # short, so a cold start or a burst shows up within seconds
+  evaluation_interval: 5s
+  external_labels: {cluster: visionfaas-local}
+
+rule_files: [/etc/prometheus/rules.yml]
+
+alerting:
+  alertmanagers:
+  - static_configs:
+    - targets: [alertmanager.visionfaas.svc.cluster.local:9093]
+
+scrape_configs:
+- job_name: api
+  static_configs: [{targets: [api.visionfaas.svc.cluster.local:8080]}]
+- job_name: gateway
+  static_configs: [{targets: [gateway.visionfaas.svc.cluster.local:8080]}]
+- job_name: prometheus
+  static_configs: [{targets: [localhost:9090]}]
+- job_name: alertmanager
+  static_configs: [{targets: [alertmanager.visionfaas.svc.cluster.local:9093]}]

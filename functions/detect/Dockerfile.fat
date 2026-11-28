@@ -1,0 +1,12 @@
+# Deliberately "naive" single-stage image, used only as the large-image
+# comparison point for RQ3 (smaller image vs. bigger image cold start).
+# Not for normal use; build the multi-stage Dockerfile instead.
+FROM python:3.12
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+RUN mkdir /models && curl -sSL -o /models/yolox_tiny.onnx \
+    https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_tiny.onnx
+COPY yolox.py worker.py ./
+ENV PYTHONUNBUFFERED=1 MODEL_PATH=/models/yolox_tiny.onnx
+CMD ["python", "worker.py"]

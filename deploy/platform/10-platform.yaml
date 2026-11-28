@@ -1,0 +1,120 @@
+# Control plane (REST API + dashboard) and data-plane event gateway. Same image, two commands.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: visionfaas
+  labels: {app.kubernetes.io/name: api, app.kubernetes.io/part-of: visionfaas}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app.kubernetes.io/name: api}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: api, app.kubernetes.io/part-of: visionfaas}
+    spec:
+      serviceAccountName: visionfaas-api
+      # Without this, Kubernetes sets REDIS_PORT=tcp://<ip>:6379 (one variable set per
+      # Service), which clashes with our own REDIS_PORT / POSTGRES_PORT settings.
+      enableServiceLinks: false
+      containers:
+      - name: api
+        image: localhost:5001/visionfaas/platform:0.1.0
+        imagePullPolicy: Always  # dev: re-pull the rebuilt tag on every restart (local registry, fast)
+        command: ["node", "src/main-api.js"]
+        env:
+        - name: NAMESPACE
+          valueFrom: {fieldRef: {fieldPath: metadata.namespace}}
+        - {name: POSTGRES_HOST, value: postgres}
+        - {name: POSTGRES_PORT, value: "5432"}
+        - {name: REDIS_HOST, value: redis}
+        - {name: REDIS_PORT, value: "6379"}
+        - {name: S3_ENDPOINT, value: "http://objectstore:9000"}
+        - {name: GATEWAY_URL, value: "http://gateway:8080"}
+        - {name: RUNTIME_IMAGE, value: "localhost:5001/visionfaas/runtime-python:0.1.0"}
+        - {name: RUNTIME_ONNX_IMAGE, value: "localhost:5001/visionfaas/runtime-python-onnx:0.1.0"}
+        - {name: DEFAULT_POLLING_INTERVAL, value: "1"}
+        - {name: NOTIFY_QUEUE_ARN, value: "arn:rustfs:sqs:us-east-1:primary:webhook"}
+        - name: WEBHOOK_TOKEN
+          valueFrom: {secretKeyRef: {name: platform-webhook, key: WEBHOOK_TOKEN}}
+        envFrom:
+        - secretRef: {name: postgres-auth}
+        - secretRef: {name: fn-s3-credentials}
+        ports:
+        - {containerPort: 8080, name: http}
+        readinessProbe:
+          httpGet: {path: /api/health, port: 8080}
+          periodSeconds: 3
+        resources:
+          requests: {cpu: 50m, memory: 96Mi}
+          limits: {memory: 384Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  namespace: visionfaas
+spec:
+  type: NodePort  # dashboard + REST API on the Mac: http://localhost:18080
+  selector: {app.kubernetes.io/name: api}
+  ports:
+  - {name: http, port: 8080, targetPort: 8080, nodePort: 30080}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  namespace: visionfaas
+  labels: {app.kubernetes.io/name: gateway, app.kubernetes.io/part-of: visionfaas}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app.kubernetes.io/name: gateway}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: gateway, app.kubernetes.io/part-of: visionfaas}
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      containers:
+      - name: gateway
+        image: localhost:5001/visionfaas/platform:0.1.0
+        imagePullPolicy: Always  # dev: re-pull the rebuilt tag on every restart (local registry, fast)
+        command: ["node", "src/main-gateway.js"]
+        env:
+        - name: NAMESPACE
+          valueFrom: {fieldRef: {fieldPath: metadata.namespace}}
+        - {name: POSTGRES_HOST, value: postgres}
+        - {name: POSTGRES_PORT, value: "5432"}
+        - {name: REDIS_HOST, value: redis}
+        - {name: REDIS_PORT, value: "6379"}
+        - {name: S3_ENDPOINT, value: "http://objectstore:9000"}
+        - {name: GATEWAY_URL, value: "http://gateway:8080"}
+        - {name: RUNTIME_IMAGE, value: "localhost:5001/visionfaas/runtime-python:0.1.0"}
+        - {name: RUNTIME_ONNX_IMAGE, value: "localhost:5001/visionfaas/runtime-python-onnx:0.1.0"}
+        - {name: DEFAULT_POLLING_INTERVAL, value: "1"}
+        - {name: NOTIFY_QUEUE_ARN, value: "arn:rustfs:sqs:us-east-1:primary:webhook"}
+        - name: WEBHOOK_TOKEN
+          valueFrom: {secretKeyRef: {name: platform-webhook, key: WEBHOOK_TOKEN}}
+        envFrom:
+        - secretRef: {name: postgres-auth}
+        - secretRef: {name: fn-s3-credentials}
+        ports:
+        - {containerPort: 8080, name: http}
+        readinessProbe:
+          httpGet: {path: /healthz, port: 8080}
+          periodSeconds: 3
+        resources:
+          requests: {cpu: 50m, memory: 96Mi}
+          limits: {memory: 384Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway
+  namespace: visionfaas
+spec:
+  type: NodePort  # in-cluster: gateway:8080 (object-store webhooks); from the Mac: http://localhost:18081
+  selector: {app.kubernetes.io/name: gateway}
+  ports:
+  - {name: http, port: 8080, targetPort: 8080, nodePort: 30081}

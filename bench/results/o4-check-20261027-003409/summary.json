@@ -1,0 +1,63 @@
+{
+  "function": "thumbnail",
+  "coldstart": {
+    "client_s": 1.329925775527954,
+    "breakdown": {
+      "job_id": "5428c241-8bd7-42a4-9813-97e5d1cb4e8a",
+      "pod": "fn-thumbnail-cdc8cb6f7-x67mg",
+      "function": "thumbnail",
+      "at": 1793079080.8370426,
+      "total": 1.277,
+      "steps": {
+        "activation": 0.393,
+        "scheduling": 0.007,
+        "image_pull": 0,
+        "container_start": 0.788,
+        "model_load": 0.006,
+        "connect": 0.06,
+        "inference": 0.013,
+        "other": 0.011
+      },
+      "pull_known": true,
+      "detail": {
+        "python_start_and_imports": 0.351,
+        "container_until_python": 0.437,
+        "fetch": 0.004
+      }
+    }
+  },
+  "alert": {
+    "sent": {
+      "ok": 123,
+      "error": 41
+    },
+    "alert": {
+      "id": "3d6955443a2810ef",
+      "status": "firing",
+      "name": "FunctionErrors",
+      "severity": "warning",
+      "function": "thumbnail",
+      "summary": "thumbnail: 24.8% of jobs failed (last 2 min)",
+      "description": "More than 10% of the function's jobs ended with an exception. The dashboard's invocation list shows the error.",
+      "startsAt": "2026-10-27T05:31:59.012Z",
+      "endsAt": null,
+      "receivedAt": "2026-10-27T05:32:09.028Z"
+    },
+    "seconds_to_dashboard": 45.3,
+    "seconds_to_resolved": 165.5
+  },
+  "checks": {
+    "Prometheus scrapes api and gateway": true,
+    "alert rules loaded": true,
+    "Alertmanager reachable": true,
+    "Grafana has the VisionFaaS dashboard": true,
+    "function metrics present": true,
+    "cold request succeeded": true,
+    "breakdown recorded by the API (dashboard view)": true,
+    "cold start counted in Prometheus": true,
+    "steps add up to the total": true,
+    "recorded total close to what the client measured": true,
+    "alert reached the platform API (dashboard banner)": true,
+    "alert resolved after the errors stopped": true
+  }
+}

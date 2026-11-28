@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "args": {
+      "runs": 20,
+      "cold_image": false,
+      "function": "detect",
+      "bucket": "inputs",
+      "key": "samples/dog.jpg",
+      "drain_cooldown": 10,
+      "timeout": 300,
+      "label": "",
+      "context": "kind-visionfaas",
+      "namespace": "visionfaas",
+      "kind_node": "visionfaas-control-plane",
+      "redis_host": "localhost",
+      "redis_port": 16379,
+      "queue": "fn:detect"
+    },
+    "image": "localhost:5001/visionfaas/fn-detect:0.1.0",
+    "pollingInterval": 5,
+    "original_cooldownPeriod": 60,
+    "started": "2026-10-26T15:04:51-0500",
+    "versions": {
+      "kubectl": "{\n  \"clientVersion\": {\n    \"major\": \"1\",\n    \"minor\": \"37\",\n    \"gitVersion\": \"v1.37.1\",\n    \"gitCommit\": \"f78e722310e50bcaca9276be22276d9e91d91308\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2026-09-23T17:06:22Z\",\n    \"goVersion\": \"go1.26.8\",\n    \"compiler\": \"gc\",\n    \"platform\": \"darwin/arm64\"\n  },\n  \"kustomizeVersion\": \"v5.8.1\"\n}",
+      "server": "{\n  \"clientVersion\": {\n    \"major\": \"1\",\n    \"minor\": \"37\",\n    \"gitVersion\": \"v1.37.1\",\n    \"gitCommit\": \"f78e722310e50bcaca9276be22276d9e91d91308\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2026-09-23T17:06:22Z\",\n    \"goVersion\": \"go1.26.8\",\n    \"compiler\": \"gc\",\n    \"platform\": \"darwin/arm64\"\n  },\n  \"kustomizeVersion\": \"v5.8.1\",\n  \"serverVersion\": {\n    \"major\": \"1\",\n    \"minor\": \"37\",\n    \"emulationMajor\": \"1\",\n    \"emulationMinor\": \"37\",\n    \"minCompatibilityMajor\": \"1\",\n    \"minCompatibilityMinor\": \"36\",\n    \"gitVersion\": \"v1.37.0\",\n    \"gitCommit\": \"f54c212e3a2f75d674b717a9b29052b20b60aefc\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2026-08-26T10:44:25Z\",\n    \"goVersion\": \"go1.26.6\",\n    \"compiler\": \"gc\",\n    \"platform\": \"linux/arm64\"\n  }\n}",
+      "kind": "kind v0.33.0 go1.27.0 darwin/arm64",
+      "docker": "29.7.2",
+      "keda": "keda-admission-webhooks=ghcr.io/kedacore/keda-admission-webhooks:2.21.0\nkeda-operator=ghcr.io/kedacore/keda:2.21.0\nkeda-operator-metrics-apiserver=ghcr.io/kedacore/keda-metrics-apiserver:2.21.0",
+      "node": "NAME                       STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION            CONTAINER-RUNTIME\nvisionfaas-control-plane   Ready    control-plane   20m   v1.37.0   172.19.0.2    <none>        Debian GNU/Linux 13 (trixie)   7.0.12-linuxkit (arm64)   containerd://2.3.4"
+    },
+    "finished": "2026-10-26T15:09:44-0500"
+  },
+  "summary": {
+    "activation_s": {
+      "n": 20,
+      "median": 2.681758403778076,
+      "p95": 2.7761351108551025,
+      "min": 1.8800857067108154,
+      "max": 2.873441219329834
+    },
+    "scheduling_s": {
+      "n": 20,
+      "median": 0.003083467483520508,
+      "p95": 0.004358518123626709,
+      "min": 0.0018627643585205078,
+      "max": 0.0045032501220703125
+    },
+    "image_pull_s": {
+      "n": 20,
+      "median": 0.0,
+      "p95": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "container_start_s": {
+      "n": 20,
+      "median": 0.41211628913879395,
+      "p95": 0.41861002445220946,
+      "min": 0.40115857124328613,
+      "max": 0.41955089569091797
+    },
+    "python_imports_s": {
+      "n": 20,
+      "median": 0.44603168964385986,
+      "p95": 0.49039862155914304,
+      "min": 0.40849828720092773,
+      "max": 0.49662232398986816
+    },
+    "model_load_s": {
+      "n": 20,
+      "median": 0.05117499828338623,
+      "p95": 0.06016335487365723,
+      "min": 0.04638099670410156,
+      "max": 0.06972789764404297
+    },
+    "fetch_image_s": {
+      "n": 20,
+      "median": 0.0026252269744873047,
+      "p95": 0.00427461862564087,
+      "min": 0.002475261688232422,
+      "max": 0.0047686100006103516
+    },
+    "inference_s": {
+      "n": 20,
+      "median": 0.07390666007995605,
+      "p95": 0.07623534202575684,
+      "min": 0.07149004936218262,
+      "max": 0.07674360275268555
+    },
+    "other_s": {
+      "n": 20,
+      "median": 0.036322951316833496,
+      "p95": 0.041007387638092044,
+      "min": 0.03488612174987793,
+      "max": 0.04450654983520508
+    },
+    "e2e_cold_s": {
+      "n": 20,
+      "median": 3.693273425102234,
+      "p95": 3.796348249912262,
+      "min": 2.9234330654144287,
+      "max": 3.9621520042419434
+    },
+    "e2e_warm_s": {
+      "n": 20,
+      "median": 0.08271515369415283,
+      "p95": 0.08591240644454956,
+      "min": 0.080902099609375,
+      "max": 0.08656811714172363
+    },
+    "warm_inference_s": {
+      "n": 20,
+      "median": 0.07315337657928467,
+      "p95": 0.0767985463142395,
+      "min": 0.07221293449401855,
+      "max": 0.0770723819732666
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "cooldown": 60,
+  "pollingInterval": 1,
+  "triggers": [
+    "redis",
+    "metrics-api"
+  ],
+  "interval": 5.0,
+  "requests": [
+    {
+      "t": 2.002716064453125e-05,
+      "cold": true,
+      "pod": "fn-thumbnail-7465c575fb-dvz49",
+      "e2e": 1.6396117210388184
+    },
+    {
+      "t": 5.003480911254883,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-dvz49",
+      "e2e": 0.035019874572753906
+    },
+    {
+      "t": 10.005851984024048,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-dvz49",
+      "e2e": 0.03657174110412598
+    },
+    {
+      "t": 15.010900020599365,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-dvz49",
+      "e2e": 0.04031682014465332
+    },
+    {
+      "t": 20.012749671936035,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-dvz49",
+      "e2e": 0.04096722602844238
+    },
+    {
+      "t": 25.014190912246704,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-dvz49",
+      "e2e": 0.037156105041503906
+    },
+    {
+      "t": 30.01928400993347,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-dvz49",
+      "e2e": 0.03837084770202637
+    },
+    {
+      "t": 35.021141052246094,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-dvz49",
+      "e2e": 0.03932380676269531
+    },
+    {
+      "t": 40.024279832839966,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-dvz49",
+      "e2e": 0.04222297668457031
+    },
+    {
+      "t": 45.02831172943115,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-dvz49",
+      "e2e": 0.039356231689453125
+    },
+    {
+      "t": 50.0287299156189,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-dvz49",
+      "e2e": 0.0299680233001709
+    },
+    {
+      "t": 55.02998876571655,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-dvz49",
+      "e2e": 0.04207015037536621
+    },
+    {
+      "t": 60.034828662872314,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-dvz49",
+      "e2e": 0.03804326057434082
+    },
+    {
+      "t": 65.03642177581787,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-dvz49",
+      "e2e": 0.04408597946166992
+    },
+    {
+      "t": 70.03820276260376,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-dvz49",
+      "e2e": 0.04178309440612793
+    },
+    {
+      "t": 75.043123960495,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-dvz49",
+      "e2e": 0.041400909423828125
+    },
+    {
+      "t": 80.04473185539246,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-dvz49",
+      "e2e": 0.03892207145690918
+    },
+    {
+      "t": 85.04805588722229,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-dvz49",
+      "e2e": 0.04759478569030762
+    },
+    {
+      "t": 90.05235385894775,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-dvz49",
+      "e2e": 0.043704986572265625
+    },
+    {
+      "t": 95.0550217628479,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-dvz49",
+      "e2e": 0.04570794105529785
+    }
+  ],
+  "cold_starts": 1,
+  "idle_to_zero_s": 56.91504621505737,
+  "expected_idle": [
+    59,
+    66
+  ],
+  "pass": false
+}

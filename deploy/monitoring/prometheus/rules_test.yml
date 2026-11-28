@@ -1,0 +1,107 @@
+# Unit tests for rules.yml:  promtool test rules rules_test.yml
+# (scripts/o4-check-rules.sh runs it in the Prometheus image).
+rule_files: [rules.yml]
+evaluation_interval: 15s
+tests:
+- name: a function that fails 50% of its jobs
+  interval: 15s
+  input_series:
+  - series: 'visionfaas_invocations_total{function="thumb",trigger="http",status="ok",start="warm"}'
+    values: '0+3x20'
+  - series: 'visionfaas_invocations_total{function="thumb",trigger="http",status="error",start="warm"}'
+    values: '0+3x20'
+  - series: 'visionfaas_invocations_total{function="good",trigger="http",status="ok",start="warm"}'
+    values: '0+3x20'
+  - series: 'visionfaas_invocations_total{function="good",trigger="http",status="error",start="warm"}'
+    values: '0x20'
+  alert_rule_test:
+  - eval_time: 3m
+    alertname: FunctionErrors
+    exp_alerts:
+    - exp_labels: {severity: warning, function: thumb}
+      exp_annotations:
+        summary: "thumb: 50% of jobs failed (last 2 min)"
+        description: "More than 10% of the function's jobs ended with an exception. The dashboard's invocation list shows the error."
+
+- name: slow and fast cold starts
+  interval: 1m
+  input_series:
+  # slow: every cold start in the 10-15 s bucket
+  - {series: 'visionfaas_coldstart_seconds_bucket{function="slow",le="10"}', values: '0x40'}
+  - {series: 'visionfaas_coldstart_seconds_bucket{function="slow",le="15"}', values: '0+1x40'}
+  - {series: 'visionfaas_coldstart_seconds_bucket{function="slow",le="+Inf"}', values: '0+1x40'}
+  # fast: every cold start under 2 s
+  - {series: 'visionfaas_coldstart_seconds_bucket{function="fast",le="2"}', values: '0+1x40'}
+  - {series: 'visionfaas_coldstart_seconds_bucket{function="fast",le="10"}', values: '0+1x40'}
+  - {series: 'visionfaas_coldstart_seconds_bucket{function="fast",le="15"}', values: '0+1x40'}
+  - {series: 'visionfaas_coldstart_seconds_bucket{function="fast",le="+Inf"}', values: '0+1x40'}
+  alert_rule_test:
+  - eval_time: 35m
+    alertname: SlowColdStarts
+    exp_alerts:
+    - exp_labels: {severity: warning, function: slow}
+      exp_annotations:
+        summary: "slow: 90% of cold starts take up to 14.5s (last 30 min)"
+        description: "Cold starts (queued until done, scaling from zero) are slower than 10 s. The cold-start view shows which step grew."
+
+- name: backlog at max scale, and a queue nobody serves
+  interval: 15s
+  input_series:
+  - {series: 'visionfaas_queue_length{function="busy"}', values: '400x10'}
+  - {series: 'visionfaas_function_max_replicas{function="busy"}', values: '10x10'}
+  - {series: 'visionfaas_function_replicas{function="busy",state="ready"}', values: '10x10'}
+  - {series: 'visionfaas_queue_length{function="scaling"}', values: '400x10'}
+  - {series: 'visionfaas_function_max_replicas{function="scaling"}', values: '10x10'}
+  - {series: 'visionfaas_function_replicas{function="scaling",state="ready"}', values: '5x10'}
+  - {series: 'visionfaas_queue_length{function="stuck"}', values: '3x10'}
+  - {series: 'visionfaas_function_max_replicas{function="stuck"}', values: '10x10'}
+  - {series: 'visionfaas_function_replicas{function="stuck",state="ready"}', values: '0x10'}
+  alert_rule_test:
+  - eval_time: 30s
+    alertname: BacklogAtMaxScale
+    exp_alerts: []
+  - eval_time: 75s
+    alertname: BacklogAtMaxScale
+    exp_alerts:
+    - exp_labels: {severity: warning, function: busy}
+      exp_annotations:
+        summary: "busy: 400 jobs waiting while running at its maximum number of pods"
+        description: "The function cannot scale further; jobs will wait. Raise maxReplicas or add capacity."
+  - eval_time: 135s
+    alertname: QueueNotServed
+    exp_alerts:
+    - exp_labels: {severity: critical, function: stuck}
+      exp_annotations:
+        summary: "stuck: 3 jobs waiting and no pod has been ready for 2 minutes"
+        description: "Scale-from-zero is not working: check KEDA, the image, or whether the pod crashes on start."
+
+- name: failing pods, platform down, rejected events
+  interval: 15s
+  input_series:
+  - {series: 'visionfaas_function_replicas{function="bad",state="failing"}', values: '1x10'}
+  - {series: 'visionfaas_function_replicas{function="ok",state="failing"}', values: '0x10'}
+  - {series: 'up{job="gateway",instance="gw"}', values: '0x10'}
+  - {series: 'up{job="api",instance="api"}', values: '1x10'}
+  - {series: 'visionfaas_gateway_storage_events_total{outcome="unauthorized"}', values: '0 0 2 2 2 2 2 2 2 2 2'}
+  alert_rule_test:
+  - eval_time: 75s
+    alertname: FunctionPodsFailing
+    exp_alerts:
+    - exp_labels: {severity: warning, function: bad, state: failing}
+      exp_annotations:
+        summary: "bad: 1 pod(s) failing (crash loop or image error)"
+        description: "The function page in the dashboard shows the pod's last error."
+  - eval_time: 75s
+    alertname: PlatformDown
+    exp_alerts:
+    - exp_labels: {severity: critical, job: gateway, instance: gw}
+      exp_annotations:
+        summary: "gateway is not answering Prometheus"
+        description: "Triggers (gateway) or the dashboard and metrics (api) are down."
+  - eval_time: 60s
+    alertname: StorageEventsRejected
+    exp_alerts:
+    - exp_labels: {severity: warning, outcome: unauthorized}
+      exp_annotations:
+        summary: "The gateway rejected 2 object-store notification(s) (bad token)"
+        description: "Uploads will not trigger functions. The webhook token in the object store and the gateway must match."

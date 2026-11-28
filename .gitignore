@@ -1,0 +1,12 @@
+# local environments and caches
+.venv/
+.venv-test/
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.DS_Store
+# downloaded sample inputs (bench/results/ IS tracked: it is our evidence for the report)
+bench/data/
+services/dashboard/dist/

@@ -1,0 +1,6 @@
+# Libraries every registered Python function can import. User functions cannot add
+# their own packages yet (see docs/O1-runbook.md).
+boto3==1.43.119
+redis==8.1.0
+pillow==13.0.0
+numpy==2.5.4

@@ -1,0 +1,6 @@
+# Pinned so every image build (and every cold-start measurement) uses the same stack.
+onnxruntime==1.31.1
+numpy==2.5.4
+pillow==13.0.0
+boto3==1.43.119
+redis==8.1.0

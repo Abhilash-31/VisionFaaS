@@ -1,0 +1,38 @@
+{
+  "label": "10 warm requests, ~5.0 MB images",
+  "n": 10,
+  "succeeded": 10,
+  "success_rate": 1.0,
+  "e2e_s": {
+    "median": 0.06367158889770508,
+    "p95": 0.06681239604949951,
+    "max": 0.0681610107421875
+  },
+  "processing_s": {
+    "median": 0.0631,
+    "p95": 0.06604,
+    "max": 0.0673
+  },
+  "queue_wait_s": {
+    "median": 0.00095,
+    "p95": 0.0012,
+    "max": 0.0012
+  },
+  "job_seen_s": {
+    "median": 0.0007028579711914062,
+    "p95": 0.0009330868721008302,
+    "max": 0.001027822494506836
+  },
+  "cold_starts": 0,
+  "errors": {},
+  "args": {
+    "mode": "warm",
+    "function": "thumbnail",
+    "count": 10,
+    "rate": 5.0,
+    "size_mb": 5.0,
+    "variants": 8,
+    "timeout": 300
+  },
+  "function": "thumbnail"
+}

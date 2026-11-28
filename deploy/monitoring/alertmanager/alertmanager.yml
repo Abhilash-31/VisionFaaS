@@ -1,0 +1,13 @@
+# Alertmanager for VisionFaaS (O4): every alert goes to the platform API, which keeps the
+# list the dashboard shows. Add email/Slack receivers here for a real deployment.
+route:
+  receiver: visionfaas-api
+  group_by: [alertname, function]
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 1h
+receivers:
+- name: visionfaas-api
+  webhook_configs:
+  - url: http://api.visionfaas.svc.cluster.local:8080/api/alerts
+    send_resolved: true

@@ -1,0 +1,67 @@
+# Alert rules for VisionFaaS (O4). Thresholds are first choices for the local cluster;
+# docs/O4-runbook.md explains each one.
+groups:
+- name: visionfaas-functions
+  rules:
+  - alert: FunctionErrors
+    expr: |
+      sum by (function) (rate(visionfaas_invocations_total{status="error"}[2m]))
+        / sum by (function) (rate(visionfaas_invocations_total[2m])) > 0.10
+    for: 30s
+    labels: {severity: warning}
+    annotations:
+      summary: "{{ $labels.function }}: {{ $value | humanizePercentage }} of jobs failed (last 2 min)"
+      description: "More than 10% of the function's jobs ended with an exception. The dashboard's invocation list shows the error."
+
+  - alert: SlowColdStarts
+    expr: |
+      histogram_quantile(0.9, sum by (function, le) (rate(visionfaas_coldstart_seconds_bucket[30m]))) > 10
+    labels: {severity: warning}
+    annotations:
+      summary: "{{ $labels.function }}: 90% of cold starts take up to {{ $value | humanizeDuration }} (last 30 min)"
+      description: "Cold starts (queued until done, scaling from zero) are slower than 10 s. The cold-start view shows which step grew."
+
+  - alert: BacklogAtMaxScale
+    expr: |
+      visionfaas_queue_length > on (function) (5 * visionfaas_function_max_replicas)
+        and on (function) visionfaas_function_replicas{state="ready"} >= on (function) visionfaas_function_max_replicas
+    for: 1m
+    labels: {severity: warning}
+    annotations:
+      summary: "{{ $labels.function }}: {{ $value }} jobs waiting while running at its maximum number of pods"
+      description: "The function cannot scale further; jobs will wait. Raise maxReplicas or add capacity."
+
+  - alert: QueueNotServed
+    expr: |
+      visionfaas_queue_length > 0
+        and on (function) visionfaas_function_replicas{state="ready"} == 0
+    for: 2m
+    labels: {severity: critical}
+    annotations:
+      summary: "{{ $labels.function }}: {{ $value }} jobs waiting and no pod has been ready for 2 minutes"
+      description: "Scale-from-zero is not working: check KEDA, the image, or whether the pod crashes on start."
+
+  - alert: FunctionPodsFailing
+    expr: visionfaas_function_replicas{state="failing"} > 0
+    for: 1m
+    labels: {severity: warning}
+    annotations:
+      summary: "{{ $labels.function }}: {{ $value }} pod(s) failing (crash loop or image error)"
+      description: "The function page in the dashboard shows the pod's last error."
+
+- name: visionfaas-platform
+  rules:
+  - alert: PlatformDown
+    expr: up{job=~"api|gateway"} == 0
+    for: 1m
+    labels: {severity: critical}
+    annotations:
+      summary: "{{ $labels.job }} is not answering Prometheus"
+      description: "Triggers (gateway) or the dashboard and metrics (api) are down."
+
+  - alert: StorageEventsRejected
+    expr: increase(visionfaas_gateway_storage_events_total{outcome="unauthorized"}[5m]) > 0
+    labels: {severity: warning}
+    annotations:
+      summary: "The gateway rejected {{ $value | humanize }} object-store notification(s) (bad token)"
+      description: "Uploads will not trigger functions. The webhook token in the object store and the gateway must match."

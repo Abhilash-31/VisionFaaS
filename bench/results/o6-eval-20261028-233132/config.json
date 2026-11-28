@@ -1,0 +1,27 @@
+{
+  "patterns": "steady,bursty",
+  "runs": 3,
+  "duration": 1200,
+  "tail": 120,
+  "steady_gap": 20,
+  "cooldown": 60,
+  "first_seed": 1,
+  "quick": false,
+  "out": "/home/ubuntu/visionfaas/bench/results/o6-eval-20261028-233132",
+  "resume": true,
+  "image": "/home/ubuntu/visionfaas/bench/data/dog.jpg",
+  "functions": {
+    "o6-a": "scale-to-zero",
+    "o6-b": "warm-pool",
+    "o6-c": "adaptive",
+    "o6-c2": "adaptive-pct"
+  },
+  "versions": {
+    "kubectl": "{\n  \"clientVersion\": {\n    \"major\": \"1\",\n    \"minor\": \"36\",\n    \"gitVersion\": \"v1.36.5+k3s1\",\n    \"gitCommit\": \"3dd98cc58ec34991e7e59b93663eee2e26fc1f65\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2026-09-30T16:04:19Z\",\n    \"goVersion\": \"go1.26.8\",\n    \"compiler\": \"gc\",\n    \"platform\": \"linux/arm64\"\n  },\n  \"kustomizeVersion\": \"v5.8.1\"\n}",
+    "server": "{\n  \"clientVersion\": {\n    \"major\": \"1\",\n    \"minor\": \"36\",\n    \"gitVersion\": \"v1.36.5+k3s1\",\n    \"gitCommit\": \"3dd98cc58ec34991e7e59b93663eee2e26fc1f65\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2026-09-30T16:04:19Z\",\n    \"goVersion\": \"go1.26.8\",\n    \"compiler\": \"gc\",\n    \"platform\": \"linux/arm64\"\n  },\n  \"kustomizeVersion\": \"v5.8.1\",\n  \"serverVersion\": {\n    \"major\": \"1\",\n    \"minor\": \"36\",\n    \"emulationMajor\": \"1\",\n    \"emulationMinor\": \"36\",\n    \"minCompatibilityMajor\": \"1\",\n    \"minCompatibilityMinor\": \"35\",\n    \"gitVersion\": \"v1.36.5+k3s1\",\n    \"gitCommit\": \"3dd98cc58ec34991e7e59b93663eee2e26fc1f65\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2026-09-30T16:04:19Z\",\n    \"goVersion\": \"go1.26.8\",\n    \"compiler\": \"gc\",\n    \"platform\": \"linux/arm64\"\n  }\n}",
+    "kind": "unavailable: [Errno 2] No such file or directory: 'kind'",
+    "docker": "29.1.3",
+    "keda": "keda-admission-webhooks=ghcr.io/kedacore/keda-admission-webhooks:2.21.0\nkeda-operator=ghcr.io/kedacore/keda:2.21.0\nkeda-operator-metrics-apiserver=ghcr.io/kedacore/keda-metrics-apiserver:2.21.0",
+    "node": "NAME               STATUS   ROLES           AGE   VERSION        INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION           CONTAINER-RUNTIME\nip-172-31-33-178   Ready    control-plane   20h   v1.36.5+k3s1   172.31.33.178   <none>        Ubuntu 24.04.5 LTS   7.0.0-1014-aws (arm64)   containerd://2.3.4-k3s1.36"
+  }
+}

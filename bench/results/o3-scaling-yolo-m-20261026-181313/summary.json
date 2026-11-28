@@ -1,0 +1,35 @@
+{
+  "function": "yolo-m",
+  "runtime": "python-onnx",
+  "trigger": "storage",
+  "count": 500,
+  "rate": 50,
+  "image_bytes": 163759,
+  "cooldown_s": 60,
+  "polling_interval_s": 1,
+  "target": 10,
+  "max_replicas": 10,
+  "succeeded": 500,
+  "peak_desired": 10,
+  "peak_ready": 10,
+  "peak_queue": 473,
+  "first_pod_ready_s": 2.06,
+  "peak_reached_s": 23.12,
+  "last_result_s": 99.94300198554993,
+  "to_one_after_last_s": 25.13699801445007,
+  "to_zero_after_last_s": 59.15699801445007,
+  "pods_gone_after_last_s": 61.136998014450086,
+  "latency_s": {
+    "median": 50.42385005950928,
+    "p95": 86.81247341632843,
+    "max": 90.0437400341034
+  },
+  "errors": {},
+  "checks": {
+    "started_at_zero": true,
+    "reached_target": true,
+    "all_results": true,
+    "back_to_zero_after_cooldown": true
+  },
+  "started": "2026-10-26T18:10:29"
+}

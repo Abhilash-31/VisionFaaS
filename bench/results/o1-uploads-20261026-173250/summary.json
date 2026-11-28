@@ -1,0 +1,40 @@
+{
+  "label": "200 uploads of ~5.0 MB",
+  "n": 200,
+  "succeeded": 200,
+  "success_rate": 1.0,
+  "e2e_s": {
+    "median": 0.06603407859802246,
+    "p95": 0.07549241781234743,
+    "max": 1.1416428089141846
+  },
+  "processing_s": {
+    "median": 0.06520000000000001,
+    "p95": 0.06960999999999999,
+    "max": 0.07740000000000001
+  },
+  "queue_wait_s": {
+    "median": 0.0008,
+    "p95": 0.001205000000000001,
+    "max": 1.0617999999999999
+  },
+  "job_seen_s": {
+    "median": 0.0005619525909423828,
+    "p95": 0.05616141557693481,
+    "max": 0.05677914619445801
+  },
+  "cold_starts": 1,
+  "errors": {},
+  "max_pods": 1,
+  "wall_s": 39.91942763328552,
+  "args": {
+    "mode": "uploads",
+    "function": "thumbnail",
+    "count": 200,
+    "rate": 5.0,
+    "size_mb": 5.0,
+    "variants": 8,
+    "timeout": 300
+  },
+  "function": "thumbnail"
+}

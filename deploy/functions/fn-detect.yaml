@@ -1,0 +1,85 @@
+# The object-detection function: a queue worker Deployment that KEDA scales
+# between 0 and maxReplicaCount based on the length of its Redis list.
+#
+# This file is Policy A (scale-to-zero) with the values from the proposal:
+# minReplicaCount 0 and a fixed 60 s cooldown. Policy B (warm pool) is the same
+# object with minReplicaCount 1; Policy C patches cooldownPeriod at runtime.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fn-detect
+  namespace: visionfaas
+  labels:
+    app.kubernetes.io/name: fn-detect
+    app.kubernetes.io/part-of: visionfaas
+    visionfaas.io/function: detect
+spec:
+  replicas: 0  # KEDA owns the replica count from here on
+  selector:
+    matchLabels: {visionfaas.io/function: detect}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: fn-detect
+        app.kubernetes.io/part-of: visionfaas
+        visionfaas.io/function: detect
+    spec:
+      terminationGracePeriodSeconds: 10
+      securityContext:
+        runAsNonRoot: true
+      containers:
+      - name: worker
+        image: localhost:5001/visionfaas/fn-detect:0.1.0
+        imagePullPolicy: IfNotPresent
+        env:
+        - {name: FUNCTION_NAME, value: detect}
+        - {name: QUEUE, value: "fn:detect"}
+        - {name: REDIS_HOST, value: redis}
+        - {name: REDIS_PORT, value: "6379"}
+        - {name: S3_ENDPOINT, value: "http://objectstore:9000"}
+        - {name: RESULT_BUCKET, value: outputs}
+        - {name: ORT_INTRA_OP_THREADS, value: "1"}  # matches the 1-CPU limit below
+        - name: POD_NAME
+          valueFrom:
+            fieldRef: {fieldPath: metadata.name}
+        envFrom:
+        - secretRef: {name: fn-s3-credentials}
+        readinessProbe:  # ready = model loaded and Redis reachable
+          exec:
+            command: ["test", "-f", "/tmp/ready"]
+          periodSeconds: 1
+          failureThreshold: 120
+        resources:
+          requests: {cpu: 250m, memory: 256Mi}
+          limits: {cpu: "1", memory: 1Gi}
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: fn-detect
+  namespace: visionfaas
+  labels:
+    visionfaas.io/function: detect
+    visionfaas.io/policy: scale-to-zero
+spec:
+  scaleTargetRef:
+    name: fn-detect
+  minReplicaCount: 0
+  maxReplicaCount: 10
+  # How often KEDA checks the queue. It decides how fast 0 -> 1 happens and how
+  # finely the Policy C cooldown can be controlled (KEDA default is 30 s).
+  pollingInterval: 5
+  # Idle time after the queue was last non-empty before scaling 1 -> 0.
+  cooldownPeriod: 60
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown:
+          stabilizationWindowSeconds: 30  # N -> 1 (HPA default is 300 s)
+  triggers:
+  - type: redis
+    metadata:
+      address: redis.visionfaas.svc.cluster.local:6379
+      listName: "fn:detect"
+      listLength: "5"            # target jobs per replica
+      activationListLength: "0"  # any queued job wakes the function from zero

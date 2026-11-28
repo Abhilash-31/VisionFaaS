@@ -1,0 +1,6 @@
+# Benchmark/client tools that run on the Mac (Python >= 3.9). Loose pins so pip
+# picks versions that support whatever Python the Mac has.
+boto3>=1.34
+redis>=5.0
+pillow>=10.0  # O1 benchmark generates 5 MB test images
+pytest>=7.0  # O3 end-to-end tests (tests/e2e)

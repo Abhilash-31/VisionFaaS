@@ -1,0 +1,279 @@
+{
+  "runs": 2,
+  "aggregate": {
+    "steady": {
+      "runs": 1,
+      "functions": {
+        "o6-a": {
+          "waited_share": {
+            "mean": 0.0667,
+            "sd": null
+          },
+          "latency_mean_s": {
+            "mean": 0.3402,
+            "sd": null
+          },
+          "latency_p50_s": {
+            "mean": 0.2164,
+            "sd": null
+          },
+          "latency_p95_s": {
+            "mean": 0.7774,
+            "sd": null
+          },
+          "latency_p99_s": {
+            "mean": 1.7872,
+            "sd": null
+          },
+          "pod_seconds": {
+            "mean": 269.0,
+            "sd": null
+          },
+          "idle_pod_seconds": {
+            "mean": 266.2,
+            "sd": null
+          },
+          "requests": 15,
+          "failed": 0,
+          "waited_for_pod": 1
+        },
+        "o6-b": {
+          "waited_share": {
+            "mean": 0.0,
+            "sd": null
+          },
+          "latency_mean_s": {
+            "mean": 0.2328,
+            "sd": null
+          },
+          "latency_p50_s": {
+            "mean": 0.2216,
+            "sd": null
+          },
+          "latency_p95_s": {
+            "mean": 0.2787,
+            "sd": null
+          },
+          "latency_p99_s": {
+            "mean": 0.3581,
+            "sd": null
+          },
+          "pod_seconds": {
+            "mean": 300.0,
+            "sd": null
+          },
+          "idle_pod_seconds": {
+            "mean": 297.2,
+            "sd": null
+          },
+          "requests": 15,
+          "failed": 0,
+          "waited_for_pod": 0
+        },
+        "o6-c": {
+          "waited_share": {
+            "mean": 0.2,
+            "sd": null
+          },
+          "latency_mean_s": {
+            "mean": 0.6836,
+            "sd": null
+          },
+          "latency_p50_s": {
+            "mean": 0.2299,
+            "sd": null
+          },
+          "latency_p95_s": {
+            "mean": 2.5209,
+            "sd": null
+          },
+          "latency_p99_s": {
+            "mean": 2.7279,
+            "sd": null
+          },
+          "pod_seconds": {
+            "mean": 195.0,
+            "sd": null
+          },
+          "idle_pod_seconds": {
+            "mean": 192.0,
+            "sd": null
+          },
+          "requests": 15,
+          "failed": 0,
+          "waited_for_pod": 3
+        },
+        "o6-c2": {
+          "waited_share": {
+            "mean": 0.0,
+            "sd": null
+          },
+          "latency_mean_s": {
+            "mean": 0.2419,
+            "sd": null
+          },
+          "latency_p50_s": {
+            "mean": 0.2214,
+            "sd": null
+          },
+          "latency_p95_s": {
+            "mean": 0.3213,
+            "sd": null
+          },
+          "latency_p99_s": {
+            "mean": 0.3661,
+            "sd": null
+          },
+          "pod_seconds": {
+            "mean": 250.0,
+            "sd": null
+          },
+          "idle_pod_seconds": {
+            "mean": 247.1,
+            "sd": null
+          },
+          "requests": 15,
+          "failed": 0,
+          "waited_for_pod": 0
+        }
+      }
+    },
+    "bursty": {
+      "runs": 1,
+      "functions": {
+        "o6-a": {
+          "waited_share": {
+            "mean": 0.2,
+            "sd": null
+          },
+          "latency_mean_s": {
+            "mean": 0.4416,
+            "sd": null
+          },
+          "latency_p50_s": {
+            "mean": 0.2173,
+            "sd": null
+          },
+          "latency_p95_s": {
+            "mean": 1.4099,
+            "sd": null
+          },
+          "latency_p99_s": {
+            "mean": 1.8716,
+            "sd": null
+          },
+          "pod_seconds": {
+            "mean": 78.0,
+            "sd": null
+          },
+          "idle_pod_seconds": {
+            "mean": 76.1,
+            "sd": null
+          },
+          "requests": 10,
+          "failed": 0,
+          "waited_for_pod": 2
+        },
+        "o6-b": {
+          "waited_share": {
+            "mean": 0.0,
+            "sd": null
+          },
+          "latency_mean_s": {
+            "mean": 0.2124,
+            "sd": null
+          },
+          "latency_p50_s": {
+            "mean": 0.2175,
+            "sd": null
+          },
+          "latency_p95_s": {
+            "mean": 0.2213,
+            "sd": null
+          },
+          "latency_p99_s": {
+            "mean": 0.2215,
+            "sd": null
+          },
+          "pod_seconds": {
+            "mean": 300.0,
+            "sd": null
+          },
+          "idle_pod_seconds": {
+            "mean": 298.2,
+            "sd": null
+          },
+          "requests": 10,
+          "failed": 0,
+          "waited_for_pod": 0
+        },
+        "o6-c": {
+          "waited_share": {
+            "mean": 0.2,
+            "sd": null
+          },
+          "latency_mean_s": {
+            "mean": 0.5597,
+            "sd": null
+          },
+          "latency_p50_s": {
+            "mean": 0.22,
+            "sd": null
+          },
+          "latency_p95_s": {
+            "mean": 1.9907,
+            "sd": null
+          },
+          "latency_p99_s": {
+            "mean": 2.4509,
+            "sd": null
+          },
+          "pod_seconds": {
+            "mean": 28.0,
+            "sd": null
+          },
+          "idle_pod_seconds": {
+            "mean": 26.1,
+            "sd": null
+          },
+          "requests": 10,
+          "failed": 0,
+          "waited_for_pod": 2
+        },
+        "o6-c2": {
+          "waited_share": {
+            "mean": 0.2,
+            "sd": null
+          },
+          "latency_mean_s": {
+            "mean": 0.5663,
+            "sd": null
+          },
+          "latency_p50_s": {
+            "mean": 0.2197,
+            "sd": null
+          },
+          "latency_p95_s": {
+            "mean": 2.0198,
+            "sd": null
+          },
+          "latency_p99_s": {
+            "mean": 2.4804,
+            "sd": null
+          },
+          "pod_seconds": {
+            "mean": 29.0,
+            "sd": null
+          },
+          "idle_pod_seconds": {
+            "mean": 27.1,
+            "sd": null
+          },
+          "requests": 10,
+          "failed": 0,
+          "waited_for_pod": 2
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "cooldown": 60,
+  "pollingInterval": 1,
+  "triggers": [
+    "redis",
+    "metrics-api"
+  ],
+  "interval": 5.0,
+  "requests": [
+    {
+      "t": 1.9073486328125e-05,
+      "cold": true,
+      "pod": "fn-thumbnail-7465c575fb-b4d27",
+      "e2e": 1.491405963897705
+    },
+    {
+      "t": 5.000910043716431,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-b4d27",
+      "e2e": 0.04533100128173828
+    },
+    {
+      "t": 10.001734256744385,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-b4d27",
+      "e2e": 0.05013298988342285
+    },
+    {
+      "t": 15.006241083145142,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-b4d27",
+      "e2e": 0.05074000358581543
+    },
+    {
+      "t": 20.00932812690735,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-b4d27",
+      "e2e": 0.04428505897521973
+    },
+    {
+      "t": 25.013131141662598,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-b4d27",
+      "e2e": 0.046439170837402344
+    },
+    {
+      "t": 30.018197059631348,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-b4d27",
+      "e2e": 0.045964956283569336
+    },
+    {
+      "t": 35.0224711894989,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-b4d27",
+      "e2e": 0.045030832290649414
+    },
+    {
+      "t": 40.02555227279663,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-b4d27",
+      "e2e": 0.028761863708496094
+    },
+    {
+      "t": 45.026658058166504,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-b4d27",
+      "e2e": 0.04905295372009277
+    },
+    {
+      "t": 50.02972412109375,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-b4d27",
+      "e2e": 0.0439608097076416
+    },
+    {
+      "t": 55.033650159835815,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-b4d27",
+      "e2e": 0.04265999794006348
+    },
+    {
+      "t": 60.034258127212524,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-b4d27",
+      "e2e": 0.04515218734741211
+    },
+    {
+      "t": 65.03468918800354,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-b4d27",
+      "e2e": 0.0460970401763916
+    },
+    {
+      "t": 70.03873109817505,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-b4d27",
+      "e2e": 0.04201698303222656
+    },
+    {
+      "t": 75.04021501541138,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-b4d27",
+      "e2e": 0.029644012451171875
+    },
+    {
+      "t": 80.04255723953247,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-b4d27",
+      "e2e": 0.04455685615539551
+    },
+    {
+      "t": 85.04646611213684,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-b4d27",
+      "e2e": 0.04618382453918457
+    },
+    {
+      "t": 90.04700207710266,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-b4d27",
+      "e2e": 0.046319007873535156
+    },
+    {
+      "t": 95.0481071472168,
+      "cold": false,
+      "pod": "fn-thumbnail-7465c575fb-b4d27",
+      "e2e": 0.045874834060668945
+    }
+  ],
+  "cold_starts": 1,
+  "idle_to_zero_s": 61.014885902404785,
+  "expected_idle": [
+    59,
+    66
+  ],
+  "pass": true
+}
